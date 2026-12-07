@@ -26,7 +26,7 @@ forge deploy -e development
 forge install --demo-site --product jira -e development
 ```
 
-After changing scopes or modules: `forge deploy`, then `forge install --upgrade`. Logs: `forge logs -e development`.
+After changing scopes or modules: `forge deploy`, then `forge install --upgrade`. The `report:personal-data` scope was added after the first install, so an existing install needs that upgrade. Logs: `forge logs -e development`.
 
 See [Architecture](docs/ARCHITECTURE.md) and [Progress](progress.md).
 
@@ -46,4 +46,4 @@ The release rule needs a component and a fix version dated within 14 days on one
 - Records are visible to anyone who can browse the project, including linked issue keys and titles of risks.
 - Release detection uses issues that have both the component and a fix version.
 - Released versions without a release date are not counted.
-- Before a Marketplace listing: add personal data reporting for stored account IDs.
+- Privacy and stored data: see [docs/PRIVACY.md](docs/PRIVACY.md).
