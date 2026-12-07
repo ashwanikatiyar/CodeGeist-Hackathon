@@ -14,7 +14,7 @@ Deadline: **Dec 22, 2026, 12:00 PM PT** (Codegeist 2026, Apps for Software Teams
 
 ## Verified without Jira
 
-- 26 unit and service tests (`npm test`), with Jira, storage and queue faked
+- 29 unit and service tests (`npm test`), with Jira, storage and queue faked
 - Atlassian's manifest validator: no errors
 - Forge UI bundler builds both screens; the backend compiles with `@forge/events` stubbed
 - Component props type-checked against the installed UI Kit types
@@ -64,7 +64,7 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - [x] Delete the fix: stays "Not safe", reason says it was deleted (Dec 7)
 - [x] One comment on the source issue, mentioning the owner (Dec 7)
 - [x] Issue panel shows the risk (Dec 7)
-- [ ] Release rule: component + fix version dated within 14 days
+- [ ] Release rule: component or label + fix version dated within 14 days
 - [ ] Renew clears the release warning; History lists every step
 - [ ] A non-admin sees no Record / Renew / Close buttons
 - [x] Rovo: find exceptions, propose, approve on the page (Dec 7)
@@ -79,3 +79,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Real-site run in space CS. Also confirmed: fix marked Done turns the risk "Fixed" with a comment, reopening turns it back. Not testable in this space: delete (no permission), Won't Do (no such status), release rule (business space, no releases), non-admin and restricted views (one user). Fixed from the run: history now records recovery, dates no longer wrap, date field placeholder, panel layout, Rovo drafts title and reason itself.
 - **Dec 7:** Demo space SD (team-managed software). Won't Do and deleting the fix both turn the risk "Not safe" with the right reason; the Won't Do comment mentions the owner. Put the code under git. The deployed version still predates the last UI fixes.
 - **Dec 7:** Added account erasure, the icon, privacy notes and drafts of the submission material. Both new features need a deploy and `forge install --upgrade`.
+- **Dec 7:** Version 3.0.0 deployed. Found that team-managed spaces have no components, so the release rule could not be used there. A risk can now watch a label instead (needs a deploy).
