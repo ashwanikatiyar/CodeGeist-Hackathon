@@ -41,10 +41,11 @@ const Details = ({ risk }) => (
     {!risk.restricted && <Text>Accepted because: {risk.reason}</Text>}
     {(risk.verdict?.reasons || []).map((r) => <Text key={r.code}>{`→ ${keepDates(r.text)}`}</Text>)}
     {(risk.sourceIssueKey || risk.fixIssueKey) && (
-      <Inline space="space.200" shouldWrap>
-        {risk.sourceIssueKey && <Text>Raised in <IssueLink id={risk.sourceIssueKey} /></Text>}
-        {risk.fixIssueKey && <Text>Fix <IssueLink id={risk.fixIssueKey} /></Text>}
-      </Inline>
+      <Text>
+        {risk.sourceIssueKey && <>Raised in <IssueLink id={risk.sourceIssueKey} /></>}
+        {risk.sourceIssueKey && risk.fixIssueKey && ' · '}
+        {risk.fixIssueKey && <>Fix <IssueLink id={risk.fixIssueKey} /></>}
+      </Text>
     )}
     {risk.area && <Text>{`Watching releases of ${risk.areaType === 'label' ? 'label' : 'component'} "${risk.area}"`}</Text>}
     {risk.restricted && <Text>Linked to an issue you cannot see, so its details are hidden.</Text>}
