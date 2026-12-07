@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, { Spinner, Stack, Text } from '@forge/react';
-import { byUrgency, call, day, IssueLink, Verdict } from './shared.jsx';
+import { byUrgency, call, day, IssueLink, Verdict, keepDates } from './shared.jsx';
 
 function IssuePanel() {
   const [risks, setRisks] = useState(null);
@@ -20,7 +20,7 @@ function IssuePanel() {
           <Verdict risk={r} />
           <Text weight="bold">{r.title}</Text>
           <Text>{r.restricted ? 'Linked to an issue you cannot see.' : `Accepted because: ${r.reason}`}</Text>
-          {(r.verdict?.reasons || []).map((x) => <Text key={x.code}>{`→ ${x.text}`}</Text>)}
+          {(r.verdict?.reasons || []).map((x) => <Text key={x.code}>{`→ ${keepDates(x.text)}`}</Text>)}
           <Text>Review by {day(r.expiresOn)}.</Text>
           {r.fixIssueKey ? <Text>Fix: <IssueLink id={r.fixIssueKey} /></Text> : !r.restricted && <Text>No fix issue linked.</Text>}
         </Stack>

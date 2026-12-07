@@ -77,8 +77,9 @@ export function createJira({ route, request }) {
       const u = await json(route`/rest/api/3/user?accountId=${accountId}`);
       return { active: u.active !== false };
     },
-    async releases(projectId, area) {
-      const jql = `project = ${Number(projectId)} AND component = ${quote(area)} AND fixVersion is not EMPTY ORDER BY updated DESC`;
+    async releases(projectId, area, areaType) {
+      const field = areaType === 'label' ? 'labels' : 'component';
+      const jql = `project = ${Number(projectId)} AND ${field} = ${quote(area)} AND fixVersion is not EMPTY ORDER BY updated DESC`;
       const items = [];
       let nextPageToken;
       for (let page = 0; page < PAGE_LIMIT; page++) {

@@ -224,3 +224,23 @@ test('nothing is reported when no accounts are stored', async () => {
   const { service } = setup();
   await service.reportPersonalData(async () => assert.fail('should not be called'));
 });
+
+test('a label can mark the affected area where there are no components', async () => {
+  const { service, world } = setup();
+  const risk = await service.accept('100', { ...input, label: 'payments' }, 'u1');
+  assert.deepEqual([risk.area, risk.areaType], ['payments', 'label']);
+  world.releases = [{ version: '2.0', released: false, releaseDate: '2026-12-07' }];
+  assert.equal((await service.recheck('100'))[0].verdict.state, 'BROKEN');
+  await assert.rejects(service.accept('100', { ...input, label: 'two words' }, 'u1'), /without spaces/);
+  await assert.rejects(service.accept('100', { ...input, label: 'x', area: 'checkout' }, 'u1'), /not both/);
+});
+
+test('Jira adapter searches labels for a label risk', async () => {
+  let jql;
+  const request = async (path, options) => {
+    jql = JSON.parse(options.body).jql;
+    return { ok: true, json: async () => ({ issues: [] }) };
+  };
+  await createJira({ route: (s) => s.join(''), request }).releases('100', 'payments', 'label');
+  assert.ok(jql.includes('labels = "payments"'));
+});

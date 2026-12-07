@@ -5,7 +5,7 @@ Teams accept a security risk "for now" and forget it. StillSafe records **why** 
 | A risk turns red when | |
 |---|---|
 | The promised fix is closed without being done, or deleted | on issue update |
-| The affected component shipped, or ships within 14 days | on issue and version changes |
+| The affected component or label shipped, or ships within 14 days | on issue and version changes |
 | The risk owner's account is deactivated | daily check |
 | The review date passes | daily check |
 
@@ -39,11 +39,11 @@ In a software space, add the tab first: **+** in the space navigation, **Apps**,
 3. Delete the issue "Add rate limiting to the admin API". Within a minute the first risk turns **Not safe** and its source issue gets a comment. Closing it with a **Won't Do** resolution or status does the same.
 4. In Rovo, ask the StillSafe agent to find buried exceptions. It should surface the webhook signature issue.
 
-The release rule needs a component and a fix version dated within 14 days on one issue.
+To see the release rule, give one issue a fix version dated within 14 days, then record a risk with that issue's component or label (team-managed spaces have no components).
 
 ## Known limits
 
 - Records are visible to anyone who can browse the project, including linked issue keys and titles of risks.
-- Release detection uses issues that have both the component and a fix version.
+- Release detection uses issues that have both the component (or label) and a fix version.
 - Released versions without a release date are not counted.
 - Privacy and stored data: see [docs/PRIVACY.md](docs/PRIVACY.md).

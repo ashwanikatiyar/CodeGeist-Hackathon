@@ -29,6 +29,13 @@ export function text(value, name, max) {
   return v;
 }
 
+// Jira labels cannot contain spaces.
+export function label(value) {
+  const v = String(value || '').trim();
+  if (/\s/.test(v) || v.length > 255) throw new Error('A label is one word without spaces.');
+  return v;
+}
+
 export function date(value) {
   const v = String(value || '').slice(0, 10);
   const parsed = Date.parse(v + 'T00:00:00Z');

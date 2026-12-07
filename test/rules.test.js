@@ -38,6 +38,10 @@ test('warns near expiry and breaks after it', () => {
 test('breaks when the owner is deactivated', () => {
   assert.deepEqual(codes(evaluate(risk, facts({ owner: { status: 'ok', active: false } }), TODAY)), ['OWNER_INACTIVE']);
 });
+test('editing labels re-checks risks that watch an area', () => {
+  assert.equal(affectedBy({ area: 'payments' }, { issueId: '9', changedFields: ['labels'] }), true);
+});
+
 test('breaks when the area ships or is about to ship', () => {
   const r = evaluate(risk, facts({ releases: { status: 'ok', items: releases } }), TODAY);
   assert.deepEqual(codes(r), ['SHIPPED_UNFIXED', 'SHIPPING_UNFIXED']);

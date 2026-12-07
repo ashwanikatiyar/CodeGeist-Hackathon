@@ -31,5 +31,6 @@ export const Verdict = ({ risk }) => (
 
 // Non-breaking hyphens, so a date never wraps in a narrow column.
 export const day = (date) => String(date || '').replaceAll('-', '\u2011');
+export const keepDates = (text) => text.replace(/\d{4}-\d{2}-\d{2}/g, day);
 
 export const IssueLink = ({ id }) => (id ? <Link href={`/browse/${id}`}>{id}</Link> : <Text>None</Text>);

@@ -36,7 +36,7 @@ export function createService({ jiraUser, jiraApp, store, queue, newId, today = 
       ? jiraApp.user(risk.ownerAccountId).then((u) => ({ status: 'ok', ...u }), () => ({ status: 'error' }))
       : null;
     const releases = risk.area
-      ? jiraApp.releases(risk.projectId, risk.area).then(
+      ? jiraApp.releases(risk.projectId, risk.area, risk.areaType).then(
           (r) => ({ status: r.complete ? 'ok' : 'error', items: r.items }),
           () => ({ status: 'error', items: [] }),
         )
@@ -100,13 +100,17 @@ export function createService({ jiraUser, jiraApp, store, queue, newId, today = 
     const project = await jiraUser.project(projectId);
     const area = String(input.area || '').trim();
     if (area && !(await jiraUser.components(projectId)).includes(area)) throw new Error(`There is no component named "${area}".`);
+    // Team-managed spaces have no components, so a label can mark the affected area instead.
+    const label = v.label(input.label);
+    if (area && label) throw new Error('Choose a component or a label, not both.');
     const source = await linkIssue(input.sourceIssueKey, project);
     const fix = await linkIssue(input.fixIssueKey, project);
     return {
       projectId: project.id,
       title: v.text(input.title, 'Title', 120),
       reason: v.text(input.reason, 'Reason', 1000),
-      area,
+      area: label || area,
+      areaType: label ? 'label' : 'component',
       sourceIssueKey: source.key,
       sourceIssueId: source.id,
       fixIssueKey: fix.key,

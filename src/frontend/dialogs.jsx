@@ -63,7 +63,8 @@ export const RecordDialog = ({ components, people, onSave, onClose }) => (
       { name: 'reason', label: 'Why is it acceptable for now?', kind: 'area', required: true },
       { name: 'sourceIssueKey', label: 'Issue where it was raised', placeholder: 'SHOP-1' },
       { name: 'fixIssueKey', label: 'Issue that will fix it', placeholder: 'SHOP-2' },
-      { name: 'area', label: 'Affected component', kind: 'select', options: components.map((c) => option(c)) },
+      ...(components.length ? [{ name: 'area', label: 'Affected component', kind: 'select', options: components.map((c) => option(c)) }] : []),
+      { name: 'label', label: components.length ? 'Or a label on the affected work' : 'Label on the affected work (watched for releases)', placeholder: 'payments' },
       ownerField(people),
       { name: 'expiresOn', label: 'Review by (default 90 days, at most one year)', kind: 'date', placeholder: 'Leave empty for 90 days' },
     ]}

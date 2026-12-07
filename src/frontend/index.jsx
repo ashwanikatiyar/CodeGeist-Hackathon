@@ -3,7 +3,7 @@ import ForgeReconciler, {
   Box, Button, ButtonGroup, DynamicTable, EmptyState, Heading, Inline, LoadingButton, ModalTransition, SectionMessage,
   Spinner, Stack, Tab, TabList, TabPanel, Tabs, Text, useProductContext, xcss,
 } from '@forge/react';
-import { byUrgency, call, day, IssueLink, STATES, stateOf, Verdict } from './shared.jsx';
+import { byUrgency, call, day, IssueLink, STATES, stateOf, Verdict, keepDates } from './shared.jsx';
 import { CloseDialog, HistoryDialog, RecordDialog, RenewDialog } from './dialogs.jsx';
 
 const tile = (backgroundColor) => xcss({ backgroundColor, padding: 'space.200', minWidth: '140px' });
@@ -38,7 +38,7 @@ const Details = ({ risk }) => (
   <Stack space="space.050">
     <Text weight="bold">{risk.title}</Text>
     {!risk.restricted && <Text>Accepted because: {risk.reason}</Text>}
-    {(risk.verdict?.reasons || []).map((r) => <Text key={r.code}>{`→ ${r.text}`}</Text>)}
+    {(risk.verdict?.reasons || []).map((r) => <Text key={r.code}>{`→ ${keepDates(r.text)}`}</Text>)}
     {risk.restricted && <Text>Linked to an issue you cannot see, so its details are hidden.</Text>}
   </Stack>
 );

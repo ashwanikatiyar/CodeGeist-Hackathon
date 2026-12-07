@@ -3,7 +3,7 @@ export function affectedBy(risk, { issueId, changedFields }) {
   if (risk.fixIssueId === issueId) return true;
   if (!risk.area) return false;
   if (!changedFields) return true; // created or deleted: no changelog to inspect
-  return changedFields.some((f) => /component|fix ?version/i.test(f));
+  return changedFields.some((f) => /component|labels|fix ?version/i.test(f));
 }
 
 export function readIssueEvent(event) {
