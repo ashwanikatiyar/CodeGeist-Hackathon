@@ -48,7 +48,7 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 
 ## Next
 
-- [ ] Dec 7-9: deploy, install, run the checklist below, fix what breaks
+- [x] Dec 7-9: deploy, install, run the checklist below, fix what breaks (second-user checks still open)
 - [x] One-click sample scenario (built Dec 7, not yet tried in Jira)
 - [ ] Dec 13-15: confirm the Rovo agent works on the demo site; tune its prompt
 - [ ] Dec 15-17: UI polish from real screenshots; app and agent icons
@@ -59,13 +59,13 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 
 - [x] StillSafe tab opens in a project (Dec 7)
 - [x] Load sample risks: 4 issues created, one risk safe and one not (Dec 7)
-- [ ] Record a risk: shows "Still safe"
+- [x] Record a risk: shows "Still safe" (Dec 7)
 - [x] Close the fix as Won't Do: turns "Not safe" without pressing Check now (Dec 7)
 - [x] Delete the fix: stays "Not safe", reason says it was deleted (Dec 7)
 - [x] One comment on the source issue, mentioning the owner (Dec 7)
 - [x] Issue panel shows the risk (Dec 7)
-- [ ] Release rule: component or label + fix version dated within 14 days
-- [ ] Renew clears the release warning; History lists every step
+- [x] Release rule with a label: setting the release date turned the risk "Not safe" without Check now (Dec 7). Component path not tried on a real site
+- [x] Renew clears the release warning; History lists every step, including recovery (Dec 7)
 - [ ] A non-admin sees no Record / Renew / Close buttons
 - [x] Rovo: find exceptions, propose, approve on the page (Dec 7)
 - [ ] A second user without access to a restricted issue sees "Restricted risk"
@@ -80,3 +80,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Demo space SD (team-managed software). Won't Do and deleting the fix both turn the risk "Not safe" with the right reason; the Won't Do comment mentions the owner. Put the code under git. The deployed version still predates the last UI fixes.
 - **Dec 7:** Added account erasure, the icon, privacy notes and drafts of the submission material. Both new features need a deploy and `forge install --upgrade`.
 - **Dec 7:** Version 3.0.0 deployed. Found that team-managed spaces have no components, so the release rule could not be used there. A risk can now watch a label instead (needs a deploy).
+- **Dec 7:** Verified the label release rule, renewal and history on the demo site. A release only counts once it has a release date.

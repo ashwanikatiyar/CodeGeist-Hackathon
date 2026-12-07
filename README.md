@@ -39,7 +39,7 @@ In a software space, add the tab first: **+** in the space navigation, **Apps**,
 3. Delete the issue "Add rate limiting to the admin API". Within a minute the first risk turns **Not safe** and its source issue gets a comment. Closing it with a **Won't Do** resolution or status does the same.
 4. In Rovo, ask the StillSafe agent to find buried exceptions. It should surface the webhook signature issue.
 
-To see the release rule, give one issue a fix version dated within 14 days, then record a risk with that issue's component or label (team-managed spaces have no components).
+To see the release rule, give one issue a fix version whose release date is within 14 days (check that the date was saved), then record a risk with that issue's component or label (team-managed spaces have no components).
 
 ## Known limits
 
