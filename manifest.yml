@@ -54,7 +54,7 @@ modules:
   rovo:agent:
     - key: stillsafe-agent
       name: StillSafe
-      icon: resource:icons;stillsafe.svg
+      icon: resource:icons;stillsafe.png
       description: Finds buried security exceptions and explains which accepted risks
         no longer hold.
       prompt: |
