@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="StillSafe">
+  <rect width="128" height="128" rx="28" fill="#0b2545"/>
+  <path d="M64 18 102 32v28c0 24-15 41-38 50C41 101 26 84 26 60V32z" fill="#ffffff"/>
+  <path d="M45 63l13 13 26-28" fill="none" stroke="#1f845a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
