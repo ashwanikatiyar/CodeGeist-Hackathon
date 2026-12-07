@@ -10,11 +10,11 @@ Deadline: **Dec 22, 2026, 12:00 PM PT** (Codegeist 2026, Apps for Software Teams
 | Demo site | done (one-atlas-rily.atlassian.net) |
 | Deployed to development | done (version 2.1.0, `forge lint` clean) |
 | Installed on the demo site | done, at the latest version |
-| Tried in a real Jira site | tab loads in space CS; sample load, queue comment with mention, issue panel, auto re-check on status change, renew, close, history and Rovo all work in space CS |
+| Tried in a real Jira site | tab loads in space CS; sample load, queue comment with mention, issue panel, auto re-check on status change, renew, close, history and Rovo all work in space CS; Won't Do and deleting the fix work in space SD |
 
 ## Verified without Jira
 
-- 23 unit and service tests (`npm test`), with Jira, storage and queue faked
+- 24 unit and service tests (`npm test`), with Jira, storage and queue faked
 - Atlassian's manifest validator: no errors
 - Forge UI bundler builds both screens; the backend compiles with `@forge/events` stubbed
 - Component props type-checked against the installed UI Kit types
@@ -32,6 +32,18 @@ None of this proves the Jira calls, events or UI behave correctly on a real site
 - [x] Event-driven re-checks through a queue, plus a daily sweep
 - [x] Issue security respected: risks linked to issues the viewer cannot see are redacted
 
+## Required to submit
+
+From the [official rules](https://codegeist2026.devpost.com/rules), read Dec 7:
+
+- [ ] Installation link for judges (Atlassian "start sharing your app" steps)
+- [ ] Setup instructions that work on a judge's own site
+- [ ] Public YouTube video under 5 minutes, showing the app running
+- [ ] Text description: features and how it uses Forge, Jira and Rovo
+- [ ] Category: Apps for Software Teams. Bonus: Best Agents (Rovo)
+
+Judged equally on: technical implementation, design, impact, idea, presentation.
+
 ## Next
 
 - [ ] Dec 7-9: deploy, install, run the checklist below, fix what breaks
@@ -46,8 +58,9 @@ None of this proves the Jira calls, events or UI behave correctly on a real site
 - [x] StillSafe tab opens in a project (Dec 7)
 - [x] Load sample risks: 4 issues created, one risk safe and one not (Dec 7)
 - [ ] Record a risk: shows "Still safe"
-- [ ] Close the fix as Won't Do: turns "Not safe" without pressing Check now
-- [ ] One comment on the source issue, mentioning the owner
+- [x] Close the fix as Won't Do: turns "Not safe" without pressing Check now (Dec 7)
+- [x] Delete the fix: stays "Not safe", reason says it was deleted (Dec 7)
+- [x] One comment on the source issue, mentioning the owner (Dec 7)
 - [x] Issue panel shows the risk (Dec 7)
 - [ ] Release rule: component + fix version dated within 14 days
 - [ ] Renew clears the release warning; History lists every step
@@ -62,3 +75,4 @@ None of this proves the Jira calls, events or UI behave correctly on a real site
 - **Dec 7:** First real run: page loads, but no admin buttons. Jira admins now count as space admins; the app logs the permission result when it denies.
 - **Dec 7:** Confirmed the cause of the missing buttons from Jira's own permission answer. Closed a leak: risk titles and reasons were visible to anyone who could browse the space, even for restricted issues. Forge consent errors are no longer swallowed.
 - **Dec 7:** Real-site run in space CS. Also confirmed: fix marked Done turns the risk "Fixed" with a comment, reopening turns it back. Not testable in this space: delete (no permission), Won't Do (no such status), release rule (business space, no releases), non-admin and restricted views (one user). Fixed from the run: history now records recovery, dates no longer wrap, date field placeholder, panel layout, Rovo drafts title and reason itself.
+- **Dec 7:** Demo space SD (team-managed software). Won't Do and deleting the fix both turn the risk "Not safe" with the right reason; the Won't Do comment mentions the owner. Put the code under git. The deployed version still predates the last UI fixes.

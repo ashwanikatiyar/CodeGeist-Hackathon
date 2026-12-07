@@ -32,6 +32,8 @@ See [Architecture](docs/ARCHITECTURE.md) and [Progress](progress.md).
 
 ## Try it
 
+In a software space, add the tab first: **+** in the space navigation, **Apps**, **StillSafe**, **Add to navigation**.
+
 1. Open a project's **StillSafe** tab and press **Load sample risks** (project admin). It creates 4 issues labelled `stillsafe-sample`.
 2. You see one risk **Still safe** and one **Not safe** (its review date passed).
 3. Delete the issue "Add rate limiting to the admin API". Within a minute the first risk turns **Not safe** and its source issue gets a comment. Closing it with a **Won't Do** resolution or status does the same.
