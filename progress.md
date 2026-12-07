@@ -83,3 +83,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Verified the label release rule, renewal and history on the demo site. A release only counts once it has a release date.
 - **Dec 7:** Narrow-screen table fix committed (not yet seen on the site). Rovo re-tested on the demo space: it listed the two broken risks with correct reasons. Open: the agent still shows a generic avatar instead of the StillSafe icon.
 - **Dec 7:** New table layout verified on the site. Rovo still shows the generic avatar in development with both SVG and PNG; check again on the production install.
+- **Dec 7:** Production deployed and installed; installation link created (kept in the submission notes). Judge steps on an empty space (JT): sample load, Rovo find/propose/approve and the label release rule all pass. The Rovo agent shows the StillSafe icon on production. Still to run there: delete the promised fix and check the comment.
