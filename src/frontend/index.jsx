@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Box, Button, ButtonGroup, DynamicTable, EmptyState, Heading, Inline, LoadingButton, ModalTransition, SectionMessage,
-  Spinner, Stack, Tab, TabList, TabPanel, Tabs, Text, useProductContext, xcss,
+  Box, Button, ButtonGroup, DynamicTable, EmptyState, Heading, Inline,
+  LoadingButton, ModalTransition, SectionMessage, Spinner, Stack, Tab, TabList, TabPanel, Tabs, Text, useProductContext, xcss,
 } from '@forge/react';
 import { byUrgency, call, day, IssueLink, STATES, stateOf, Verdict, keepDates } from './shared.jsx';
 import { CloseDialog, HistoryDialog, RecordDialog, RenewDialog } from './dialogs.jsx';
@@ -25,9 +25,10 @@ const Summary = ({ risks }) => (
   </Inline>
 );
 
-const table = (headings, rows, empty) => (
+// Few columns with the risk text widest, so the table stays readable beside Jira's sidebar.
+const table = (columns, rows, empty) => (
   <DynamicTable
-    head={{ cells: headings.map((content, i) => ({ key: `h${i}`, content })) }}
+    head={{ cells: columns.map(([content, width], i) => ({ key: `h${i}`, content, width })) }}
     rows={rows.map(({ key, cells }) => ({ key, cells: cells.map((content, i) => ({ key: `c${i}`, content })) }))}
     emptyView={empty}
     rowsPerPage={20}
@@ -39,6 +40,13 @@ const Details = ({ risk }) => (
     <Text weight="bold">{risk.title}</Text>
     {!risk.restricted && <Text>Accepted because: {risk.reason}</Text>}
     {(risk.verdict?.reasons || []).map((r) => <Text key={r.code}>{`→ ${keepDates(r.text)}`}</Text>)}
+    {(risk.sourceIssueKey || risk.fixIssueKey) && (
+      <Inline space="space.200" shouldWrap>
+        {risk.sourceIssueKey && <Text>Raised in <IssueLink id={risk.sourceIssueKey} /></Text>}
+        {risk.fixIssueKey && <Text>Fix <IssueLink id={risk.fixIssueKey} /></Text>}
+      </Inline>
+    )}
+    {risk.area && <Text>{`Watching releases of ${risk.areaType === 'label' ? 'label' : 'component'} "${risk.area}"`}</Text>}
     {risk.restricted && <Text>Linked to an issue you cannot see, so its details are hidden.</Text>}
   </Stack>
 );
@@ -82,23 +90,28 @@ function App() {
   const broken = accepted.filter((r) => stateOf(r) === 'BROKEN').length;
   const nameOf = (id) => data.people.find((p) => p.accountId === id)?.name || 'Unknown user';
   const close = () => setDialog(null);
+  const open = (type, risk) => () => setDialog({ type, risk });
   const history = (risk) =>
-    risk.restricted ? <Text>Restricted</Text> : <Button appearance="subtle" onClick={() => setDialog({ type: 'history', risk })}>History</Button>;
+    risk.restricted ? <Text>Restricted</Text> : <Button appearance="subtle" onClick={open('history', risk)}>History</Button>;
+  // Stacked, so the three actions cost one narrow column.
+  const actions = (risk) => (
+    <Stack space="space.050" alignInline="start">
+      {data.isAdmin && !risk.restricted && <Button appearance="subtle" onClick={open('renew', risk)}>Renew</Button>}
+      {data.isAdmin && !risk.restricted && <Button appearance="subtle" onClick={open('close', risk)}>Close</Button>}
+      {history(risk)}
+    </Stack>
+  );
 
   const activeRows = accepted.map((r) => ({
     key: r.id,
     cells: [
       <Verdict risk={r} />,
       <Details risk={r} />,
-      <IssueLink id={r.sourceIssueKey} />,
-      <IssueLink id={r.fixIssueKey} />,
-      <Text>{r.restricted ? 'Hidden' : r.ownerClosed ? 'Account closed' : nameOf(r.ownerAccountId)}</Text>,
-      <Text>{day(r.expiresOn)}</Text>,
-      <ButtonGroup>
-        {data.isAdmin && !r.restricted && <Button appearance="subtle" onClick={() => setDialog({ type: 'renew', risk: r })}>Renew</Button>}
-        {data.isAdmin && !r.restricted && <Button appearance="subtle" onClick={() => setDialog({ type: 'close', risk: r })}>Close</Button>}
-        {history(r)}
-      </ButtonGroup>,
+      <Stack space="space.050">
+        <Text>{r.restricted ? 'Hidden' : r.ownerClosed ? 'Account closed' : nameOf(r.ownerAccountId)}</Text>
+        <Text>{`Review ${day(r.expiresOn)}`}</Text>
+      </Stack>,
+      actions(r),
     ],
   }));
 
@@ -141,19 +154,17 @@ function App() {
             </TabList>
             <TabPanel>
               <Box xcss={xcss({ width: '100%' })}>
-                {table(['Verdict', 'Risk', 'Raised in', 'Fix', 'Owner', 'Review by', 'Actions'], activeRows, 'Nothing accepted right now.')}
+                {table([['Verdict', 14], ['Risk', 52], ['Owner', 20], ['', 14]], activeRows, 'Nothing accepted right now.')}
               </Box>
             </TabPanel>
             <TabPanel>
               <Box xcss={xcss({ width: '100%' })}>
                 {table(
-                  ['Proposal', 'Raised in', 'Fix', 'Actions'],
+                  [['Proposal', 65], ['Decision', 35]],
                   proposed.map((r) => ({
                     key: r.id,
                     cells: [
                       <Details risk={r} />,
-                      <IssueLink id={r.sourceIssueKey} />,
-                      <IssueLink id={r.fixIssueKey} />,
                       data.isAdmin && !r.restricted ? (
                         <ButtonGroup>
                           <LoadingButton appearance="primary" isLoading={busy === r.id} onClick={() => act(r.id, () => save('approve', { id: r.id }))}>Accept</LoadingButton>
@@ -170,7 +181,7 @@ function App() {
             <TabPanel>
               <Box xcss={xcss({ width: '100%' })}>
                 {table(
-                  ['Outcome', 'Risk', 'Raised in', 'History'],
+                  [['Outcome', 15], ['Risk', 50], ['Raised in', 20], ['', 15]],
                   archived.map((r) => ({
                     key: r.id,
                     cells: [<Text>{r.status === 'CLOSED' ? 'Closed' : 'Rejected'}</Text>, <Text>{r.title}</Text>, <IssueLink id={r.sourceIssueKey} />, history(r)],
