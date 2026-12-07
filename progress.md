@@ -14,7 +14,7 @@ Deadline: **Dec 22, 2026, 12:00 PM PT** (Codegeist 2026, Apps for Software Teams
 
 ## Verified without Jira
 
-- 24 unit and service tests (`npm test`), with Jira, storage and queue faked
+- 26 unit and service tests (`npm test`), with Jira, storage and queue faked
 - Atlassian's manifest validator: no errors
 - Forge UI bundler builds both screens; the backend compiles with `@forge/events` stubbed
 - Component props type-checked against the installed UI Kit types
@@ -31,6 +31,8 @@ None of this proves the Jira calls, events or UI behave correctly on a real site
 - [x] Rovo agent: list, find buried exceptions, propose
 - [x] Event-driven re-checks through a queue, plus a daily sweep
 - [x] Issue security respected: risks linked to issues the viewer cannot see are redacted
+- [x] Weekly personal data report; closed accounts erased (not yet run on a real site)
+- [x] App icon for the project page and agent
 
 ## Required to submit
 
@@ -76,3 +78,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Confirmed the cause of the missing buttons from Jira's own permission answer. Closed a leak: risk titles and reasons were visible to anyone who could browse the space, even for restricted issues. Forge consent errors are no longer swallowed.
 - **Dec 7:** Real-site run in space CS. Also confirmed: fix marked Done turns the risk "Fixed" with a comment, reopening turns it back. Not testable in this space: delete (no permission), Won't Do (no such status), release rule (business space, no releases), non-admin and restricted views (one user). Fixed from the run: history now records recovery, dates no longer wrap, date field placeholder, panel layout, Rovo drafts title and reason itself.
 - **Dec 7:** Demo space SD (team-managed software). Won't Do and deleting the fix both turn the risk "Not safe" with the right reason; the Won't Do comment mentions the owner. Put the code under git. The deployed version still predates the last UI fixes.
+- **Dec 7:** Added account erasure, the icon, privacy notes and drafts of the submission material. Both new features need a deploy and `forge install --upgrade`.
