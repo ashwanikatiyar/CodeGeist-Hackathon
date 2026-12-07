@@ -82,3 +82,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Version 3.0.0 deployed. Found that team-managed spaces have no components, so the release rule could not be used there. A risk can now watch a label instead (needs a deploy).
 - **Dec 7:** Verified the label release rule, renewal and history on the demo site. A release only counts once it has a release date.
 - **Dec 7:** Narrow-screen table fix committed (not yet seen on the site). Rovo re-tested on the demo space: it listed the two broken risks with correct reasons. Open: the agent still shows a generic avatar instead of the StillSafe icon.
+- **Dec 7:** New table layout verified on the site. Rovo still shows the generic avatar in development with both SVG and PNG; check again on the production install.
