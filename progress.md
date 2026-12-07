@@ -50,7 +50,7 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 
 - [x] Dec 7-9: deploy, install, run the checklist below, fix what breaks (second-user checks still open)
 - [x] One-click sample scenario (built Dec 7, not yet tried in Jira)
-- [ ] Dec 13-15: confirm the Rovo agent works on the demo site; tune its prompt
+- [x] Dec 13-15: confirm the Rovo agent works on the demo site; tune its prompt
 - [ ] Dec 15-17: UI polish from real screenshots; app and agent icons
 - [ ] Dec 18-19: personal data reporting, privacy notes, Marketplace listing if time
 - [ ] Dec 20-21: video under 5 minutes (a risk turns red in the first 30 seconds), submit
@@ -81,3 +81,4 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - **Dec 7:** Added account erasure, the icon, privacy notes and drafts of the submission material. Both new features need a deploy and `forge install --upgrade`.
 - **Dec 7:** Version 3.0.0 deployed. Found that team-managed spaces have no components, so the release rule could not be used there. A risk can now watch a label instead (needs a deploy).
 - **Dec 7:** Verified the label release rule, renewal and history on the demo site. A release only counts once it has a release date.
+- **Dec 7:** Narrow-screen table fix committed (not yet seen on the site). Rovo re-tested on the demo space: it listed the two broken risks with correct reasons. Open: the agent still shows a generic avatar instead of the StillSafe icon.
