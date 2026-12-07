@@ -41,6 +41,9 @@ modules:
     - key: daily-sweep
       function: onSchedule
       interval: day
+    - key: weekly-privacy-report
+      function: onPrivacyReport
+      interval: week
 
   consumer:
     - key: check-consumer
@@ -148,6 +151,8 @@ modules:
       handler: index.onVersionEvent
     - key: onSchedule
       handler: index.onSchedule
+    - key: onPrivacyReport
+      handler: index.onPrivacyReport
     - key: consume
       handler: index.consume
       timeoutSeconds: 300
@@ -170,3 +175,4 @@ permissions:
     - write:jira-work
     - read:jira-user
     - storage:app
+    - report:personal-data

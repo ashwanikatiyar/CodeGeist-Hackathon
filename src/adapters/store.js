@@ -2,7 +2,7 @@
 //   risk:{project}:{id}              the record      (written by people)
 //   verdict:{project}:{id}           latest check    (written by checks, can always be recomputed)
 //   notice:{project}:{id}            announced codes (written only by the queue consumer)
-//   event:{project}:{id}:{time-rand} audit trail     (append only)
+//   event:{project}:{id}:{time-rand} audit trail     (append only, except privacy erasure)
 export function createStore(kv, { newId, now }) {
   const key = (kind, projectId, id) => `${kind}:${projectId}:${id}`;
   return {
@@ -17,8 +17,11 @@ export function createStore(kv, { newId, now }) {
     saveNotice: (risk, codes) => kv.set(key('notice', risk.projectId, risk.id), { codes }),
     appendEvent(risk, event) {
       const at = now();
-      return kv.set(`${key('event', risk.projectId, risk.id)}:${at}-${newId()}`, { ...event, at });
+      return kv.set(`${key('event', risk.projectId, risk.id)}:${at}-${newId()}`, { ...event, riskId: risk.id, at });
     },
+    // For privacy erasure only, the one case where the audit trail is rewritten.
+    allEvents: () => kv.entries('event:'),
+    replaceEvent: (eventKey, event) => kv.set(eventKey, event),
     async listEvents(projectId, id) {
       return (await kv.list(`${key('event', projectId, id)}:`)).sort((a, b) => b.at.localeCompare(a.at));
     },

@@ -92,7 +92,7 @@ function App() {
       <Details risk={r} />,
       <IssueLink id={r.sourceIssueKey} />,
       <IssueLink id={r.fixIssueKey} />,
-      <Text>{r.restricted ? 'Hidden' : nameOf(r.ownerAccountId)}</Text>,
+      <Text>{r.restricted ? 'Hidden' : r.ownerClosed ? 'Account closed' : nameOf(r.ownerAccountId)}</Text>,
       <Text>{day(r.expiresOn)}</Text>,
       <ButtonGroup>
         {data.isAdmin && !r.restricted && <Button appearance="subtle" onClick={() => setDialog({ type: 'renew', risk: r })}>Renew</Button>}

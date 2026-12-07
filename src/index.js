@@ -1,6 +1,6 @@
 // Composition root: wires Forge to the service. No logic here.
 import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import api, { privacy, route } from '@forge/api';
 import { kvs, WhereConditions } from '@forge/kvs';
 import { Queue } from '@forge/events';
 import { createService } from './app/service.js';
@@ -10,14 +10,15 @@ import { createStore } from './adapters/store.js';
 const kv = {
   get: (key) => kvs.get(key),
   set: (key, value) => kvs.set(key, value),
-  async list(prefix) {
+  list: async (prefix) => (await kv.entries(prefix)).map((e) => e.value),
+  async entries(prefix) {
     const items = [];
     let cursor;
     do {
       let query = kvs.query().where('key', WhereConditions.beginsWith(prefix)).limit(100);
       if (cursor) query = query.cursor(cursor);
       const page = await query.getMany();
-      items.push(...page.results.map((r) => r.value));
+      items.push(...page.results.map(({ key, value }) => ({ key, value })));
       cursor = page.nextCursor;
     } while (cursor);
     return items;
@@ -79,6 +80,7 @@ export const onIssueEvent = (event) => service.onIssueEvent(event);
 export const onVersionEvent = (event) => service.onVersionEvent(event);
 export const onSchedule = () => service.dailySweep();
 export const consume = (event) => service.processJob(event.body);
+export const onPrivacyReport = () => service.reportPersonalData(privacy.reportPersonalData);
 
 const action = (fn) => async (payload, context) => {
   try {

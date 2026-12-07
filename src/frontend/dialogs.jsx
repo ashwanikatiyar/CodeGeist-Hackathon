@@ -3,7 +3,7 @@ import {
   Box, Button, DatePicker, Form, Label, LoadingButton, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle,
   Select, SectionMessage, Spinner, Stack, Text, TextArea, Textfield, useForm,
 } from '@forge/react';
-import { call } from './shared.jsx';
+import { call, day } from './shared.jsx';
 
 const option = (value, label = value) => ({ label, value });
 
@@ -115,7 +115,7 @@ export function HistoryDialog({ risk, nameOf, onClose }) {
         <Stack space="space.200">
           {(events || []).map((e) => (
             <Box key={e.at + e.type}>
-              <Text weight="bold">{`${EVENT_LABELS[e.type] || e.type} · ${e.at.slice(0, 10)} · ${e.actor ? nameOf(e.actor) : 'StillSafe'}`}</Text>
+              <Text weight="bold">{`${EVENT_LABELS[e.type] || e.type} · ${day(e.at.slice(0, 10))} · ${e.actor ? nameOf(e.actor) : e.actorClosed ? 'Closed account' : 'StillSafe'}`}</Text>
               {e.note ? <Text>{e.note}</Text> : null}
             </Box>
           ))}

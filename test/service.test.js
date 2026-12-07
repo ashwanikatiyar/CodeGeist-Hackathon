@@ -32,6 +32,7 @@ function setup({ admin = true } = {}) {
     get: async (k) => data.get(k),
     set: async (k, val) => void data.set(k, structuredClone(val)),
     list: async (p) => [...data].filter(([k]) => k.startsWith(p)).map(([, val]) => val),
+    entries: async (p) => [...data].filter(([k]) => k.startsWith(p)).map(([key, value]) => ({ key, value })),
   };
   let n = 0;
   const newId = () => `id${++n}`;
@@ -196,4 +197,30 @@ test('history records that a problem went away, without another comment', async 
   }
   assert.deepEqual((await service.history('100', risk.id)).map((e) => e.type), ['RECOVERED', 'FIXED', 'ACCEPTED']);
   assert.equal(world.comments.length, 1);
+});
+
+test('a closed account is erased from records and history, and its risk turns red', async () => {
+  const { service, drain } = setup();
+  await service.accept('100', { ...input, ownerAccountId: 'gone' }, 'gone');
+  await drain();
+  let reported;
+  await service.reportPersonalData(async (accounts) => {
+    reported = accounts;
+    return [{ accountId: 'gone', status: 'closed' }];
+  });
+  assert.deepEqual(reported.map((a) => a.accountId), ['gone']);
+  await drain();
+  const [risk] = (await service.overview('100')).risks;
+  assert.equal(risk.ownerAccountId, '');
+  assert.equal(risk.createdBy, '');
+  assert.equal(risk.verdict.state, 'BROKEN');
+  assert.ok(!JSON.stringify([risk, await service.history('100', risk.id)]).includes('"gone"'));
+  const renewed = await service.renew('100', risk.id, { reason: 'New owner checked it' }, 'u2');
+  assert.equal(renewed.ownerAccountId, 'u2');
+  assert.equal(renewed.verdict.state, 'HOLDING');
+});
+
+test('nothing is reported when no accounts are stored', async () => {
+  const { service } = setup();
+  await service.reportPersonalData(async () => assert.fail('should not be called'));
 });

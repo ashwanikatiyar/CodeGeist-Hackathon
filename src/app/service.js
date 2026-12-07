@@ -7,6 +7,7 @@ import { adfText, findSentences } from '../domain/detect.js';
 import * as v from '../domain/validate.js';
 import { hiddenIds, isRestricted, linkedIds, redact } from '../domain/visibility.js';
 import { SAMPLE_ISSUES, sampleRisks } from '../domain/sample.js';
+import { eraseFromEvent, eraseFromRisk, heldAccounts } from '../domain/privacy.js';
 
 const BATCH = 5;
 async function inBatches(items, fn) {
@@ -273,6 +274,26 @@ export function createService({ jiraUser, jiraApp, store, queue, newId, today = 
         if (recovered) await store.appendEvent(risk, { type: 'RECOVERED', actor: '', note: 'The earlier problem no longer applies.' });
         await store.saveNotice(risk, next);
       }
+    },
+
+    // Weekly. `report` is Atlassian's personal data reporting call.
+    async reportPersonalData(report) {
+      const [risks, events] = await Promise.all([store.listRisks(), store.allEvents()]);
+      const accounts = heldAccounts(risks, events, new Date().toISOString());
+      if (!accounts.length) return;
+      const closed = new Set((await report(accounts)).filter((u) => u.status === 'closed').map((u) => u.accountId));
+      if (!closed.size) return;
+      for (const { key, value } of events) {
+        const erased = eraseFromEvent(value, closed);
+        if (erased) await store.replaceEvent(key, erased);
+      }
+      for (const risk of risks) {
+        const erased = eraseFromRisk(risk, closed);
+        if (!erased) continue;
+        await store.saveRisk(erased);
+        if (erased.status === 'ACCEPTED') await enqueue(erased.projectId, [erased.id]);
+      }
+      console.log(`Erased ${closed.size} closed account(s).`);
     },
 
     async listForAgent(projectKey) {

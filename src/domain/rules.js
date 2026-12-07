@@ -31,6 +31,7 @@ export function evaluate(risk, facts, today) {
   if (left < 0) add('broken', 'EXPIRED', `The acceptance expired on ${risk.expiresOn}.`);
   else if (left <= EXPIRY_WARNING_DAYS) add('warning', 'EXPIRING', `The acceptance expires on ${risk.expiresOn}.`);
 
+  if (risk.ownerClosed) add('broken', 'OWNER_INACTIVE', "The risk owner's account was closed.");
   if (facts.owner?.status === 'ok' && !facts.owner.active) add('broken', 'OWNER_INACTIVE', "The risk owner's account is deactivated.");
   if (facts.owner?.status === 'error') add('unknown', 'OWNER_UNKNOWN', 'Could not check the risk owner.');
 

@@ -30,7 +30,7 @@ flowchart LR
 
 1. **Rules decide, AI proposes.** A verdict is reproducible and explainable. The agent cannot accept or change a risk.
 2. **Fail closed.** A failed or partial check gives "Could not check", never "Still safe".
-3. **One writer per kind of data.** People write records, checks write verdicts, the consumer writes notices, the audit trail is append only. A background check cannot overwrite an admin's change.
+3. **One writer per kind of data.** People write records, checks write verdicts, the consumer writes notices, the audit trail is append only (privacy erasure is the one exception). A background check cannot overwrite an admin's change.
 4. **Queued notifications.** Jobs for a project run one at a time, so concurrent events do not duplicate comments. A failed comment is retried.
 5. **Targeted re-checks.** An issue edit only re-checks risks it can affect.
 6. **IDs, not keys.** Records link issues and projects by ID, so renames and moves do not break them.

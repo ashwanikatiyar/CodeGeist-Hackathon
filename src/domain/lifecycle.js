@@ -20,7 +20,7 @@ export function open(fields, { id, status, actor, today }) {
 export function approve(risk, { actor, today }) {
   must(risk, 'PROPOSED', 'approved');
   if (risk.expiresOn < today) throw new Error('This proposal has expired. Reject it and record it again.');
-  const next = { ...risk, status: 'ACCEPTED', acceptedOn: today, ownerAccountId: risk.ownerAccountId || actor };
+  const next = { ...risk, status: 'ACCEPTED', acceptedOn: today, ownerAccountId: risk.ownerAccountId || actor, ownerClosed: false };
   return { risk: next, event: { type: 'APPROVED', actor, note: risk.reason } };
 }
 
@@ -34,7 +34,8 @@ export function renew(risk, changes, { actor, today, releasesSeen }) {
   const next = {
     ...risk,
     ...changes,
-    ownerAccountId: changes.ownerAccountId || risk.ownerAccountId,
+    ownerAccountId: changes.ownerAccountId || risk.ownerAccountId || actor,
+    ownerClosed: false,
     acceptedOn: today,
     acknowledgedReleases: [...new Set([...(risk.acknowledgedReleases || []), ...releasesSeen])].slice(-100),
   };
