@@ -38,8 +38,8 @@ None of this proves the Jira calls, events or UI behave correctly on a real site
 
 From the [official rules](https://codegeist2026.devpost.com/rules), read Dec 7:
 
-- [ ] Installation link for judges (Atlassian "start sharing your app" steps)
-- [ ] Setup instructions that work on a judge's own site
+- [x] Installation link for judges (Atlassian "start sharing your app" steps)
+- [x] Setup instructions that work on a judge's own site
 - [ ] Public YouTube video under 5 minutes, showing the app running
 - [ ] Text description: features and how it uses Forge, Jira and Rovo
 - [ ] Category: Apps for Software Teams. Bonus: Best Agents (Rovo)
@@ -51,8 +51,8 @@ Judged equally on: technical implementation, design, impact, idea, presentation.
 - [x] Dec 7-9: deploy, install, run the checklist below, fix what breaks (second-user checks still open)
 - [x] One-click sample scenario (built Dec 7, not yet tried in Jira)
 - [x] Dec 13-15: confirm the Rovo agent works on the demo site; tune its prompt
-- [ ] Dec 15-17: UI polish from real screenshots; app and agent icons
-- [ ] Dec 18-19: personal data reporting, privacy notes, Marketplace listing if time
+- [x] Dec 15-17: UI polish from real screenshots; app and agent icons
+- [x] Dec 18-19: personal data reporting, privacy notes, Marketplace listing if time
 - [ ] Dec 20-21: video under 5 minutes (a risk turns red in the first 30 seconds), submit
 
 ## Real-site checklist
